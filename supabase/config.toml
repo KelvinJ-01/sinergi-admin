@@ -69,7 +69,11 @@ schema_paths = []
 enabled = false
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
+<<<<<<< HEAD
 sql_paths = []
+=======
+sql_paths = ["./seed.sql"]
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
 
 [db.network_restrictions]
 # Enable management of network restrictions.
@@ -157,11 +161,19 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
+<<<<<<< HEAD
 site_url = "http://localhost:8080"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
 additional_redirect_urls = ["http://localhost:8080/auth/callback", "http://localhost:8080/auth/callback?flow=recovery", "http://127.0.0.1:8080/auth/callback", "http://127.0.0.1:8080/auth/callback?flow=recovery"]
+=======
+site_url = "http://localhost:8722"
+# The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
+# external_url = ""
+# A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
+additional_redirect_urls = ["http://localhost:8722/auth/callback", "http://localhost:8722/auth/callback?flow=recovery", "http://127.0.0.1:8722/auth/callback", "http://127.0.0.1:8722/auth/callback?flow=recovery"]
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
@@ -245,12 +257,22 @@ otp_expiry = 3600
 # sender_name = "Admin"
 
 # Uncomment to customize email template
+<<<<<<< HEAD
 # subject = "You have been invited"
+=======
+# [auth.email.template.invite]
+# subject = "You have been invited"
+# content_path = "./supabase/templates/invite.html"
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
 
 # Uncomment to customize notification email template
 # [auth.email.notification.password_changed]
 # enabled = true
 # subject = "Your password has been changed"
+<<<<<<< HEAD
+=======
+# content_path = "./supabase/templates/password_changed_notification.html"
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.
@@ -412,10 +434,26 @@ enabled = true
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
 
+<<<<<<< HEAD
+=======
+# Captured locally by Mailpit; no outbound email provider is configured here.
+[auth.email.template.confirmation]
+subject = "Confirm your Kite account"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Kite password"
+content_path = "./supabase/templates/recovery.html"
+
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
 # ========================================================
 # SINERGI ADMIN USERS EDGE FUNCTION
 # ========================================================
 
 [functions.admin-users]
 enabled = true
+<<<<<<< HEAD
 verify_jwt = true
+=======
+verify_jwt = true
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8

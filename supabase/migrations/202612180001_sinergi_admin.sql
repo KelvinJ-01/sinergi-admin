@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS public.admin_activity_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_admin_logs_actor
+<<<<<<< HEAD
     ON public.admin_activity_logs(actor_id);
 CREATE INDEX IF NOT EXISTS idx_admin_logs_target
     ON public.admin_activity_logs(target_user_id);
@@ -47,3 +48,31 @@ REVOKE ALL ON TABLE public.admin_activity_logs FROM PUBLIC, anon, authenticated;
 GRANT INSERT ON TABLE public.admin_activity_logs TO service_role;
 
 COMMIT;
+=======
+ON public.admin_activity_logs(actor_id);
+
+CREATE INDEX IF NOT EXISTS idx_admin_logs_target
+ON public.admin_activity_logs(target_user_id);
+
+CREATE INDEX IF NOT EXISTS idx_admin_logs_created
+ON public.admin_activity_logs(created_at DESC);
+
+
+-- =========================================================
+-- 8. PROTECT ACTIVITY LOGS
+-- =========================================================
+
+ALTER TABLE public.admin_activity_logs
+ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL
+ON TABLE public.admin_activity_logs
+FROM anon, authenticated;
+
+GRANT ALL
+ON TABLE public.admin_activity_logs
+TO service_role;
+
+
+COMMIT;
+>>>>>>> cf30c6ca483b576f8db76b50a1d2af7f0a77fcd8
