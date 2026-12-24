@@ -16,5 +16,10 @@
         "Dart-Code.flutter"
       ]
     }
+  },
+  "features": {
+  "ghcr.io/devcontainers/features/node:1": {
+    "version": "24"
   }
+}
 }

@@ -90,6 +90,15 @@ BEGIN
 END;
 $$;
 
+-- Nomor telepon bersifat opsional: registrasi Sinergi saat ini menggunakan email.
+-- Unique constraint PostgreSQL mengizinkan banyak NULL, tetapi hanya satu string kosong.
+ALTER TABLE public.users ALTER COLUMN phone DROP NOT NULL;
+ALTER TABLE public.users ALTER COLUMN phone DROP DEFAULT;
+UPDATE public.users
+SET phone = NULL
+WHERE phone IS NOT NULL
+  AND BTRIM(phone) = '';
+
 CREATE OR REPLACE FUNCTION public.sync_auth_user_to_public_users()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -117,7 +126,7 @@ BEGIN
         NEW.id,
         resolved_name,
         COALESCE(resolved_email, ''),
-        COALESCE(resolved_phone, '')
+        resolved_phone
     )
     ON CONFLICT (id) DO UPDATE
     SET
@@ -128,7 +137,7 @@ BEGIN
             ELSE existing_user.name
         END,
         email = COALESCE(NULLIF(EXCLUDED.email, ''), existing_user.email),
-        phone = COALESCE(NULLIF(EXCLUDED.phone, ''), existing_user.phone);
+        phone = COALESCE(NULLIF(EXCLUDED.phone, ''), NULLIF(existing_user.phone, ''));
 
     RETURN NEW;
 END;
@@ -142,9 +151,11 @@ AFTER INSERT OR UPDATE ON auth.users
 FOR EACH ROW
 EXECUTE FUNCTION public.sync_auth_user_to_public_users();
 
--- Backfill akun Auth yang sudah ada tanpa menimpa nama/nomor profil lama
--- apabila metadata Auth belum menyediakan nilai yang lebih baru.
-INSERT INTO public.users AS existing_user (id, name, email, phone)
+-- Backfill akun Auth yang sudah ada.
+-- Pisahkan INSERT dan UPDATE karena alias sumber SELECT (auth_user) tidak
+-- tersedia di dalam klausa ON CONFLICT DO UPDATE pada PostgreSQL.
+-- INSERT hanya membuat baris yang belum ada; profil lama tidak ditimpa.
+INSERT INTO public.users (id, name, email, phone)
 SELECT
     auth_user.id,
     COALESCE(
@@ -155,19 +166,27 @@ SELECT
     COALESCE(auth_user.email, ''),
     COALESCE(
         NULLIF(auth_user.phone, ''),
-        NULLIF(auth_user.raw_user_meta_data ->> 'phone', ''),
-        ''
+        NULLIF(auth_user.raw_user_meta_data ->> 'phone', '')
     )
 FROM auth.users AS auth_user
-ON CONFLICT (id) DO UPDATE
+ON CONFLICT (id) DO NOTHING;
+
+-- Perbarui data yang memang tersedia dari Auth tanpa menghapus nilai lama
+-- ketika metadata/email/nomor telepon Auth kosong.
+UPDATE public.users AS existing_user
 SET
-    name = CASE
-        WHEN NULLIF(auth_user.raw_user_meta_data ->> 'name', '') IS NOT NULL
-          OR NULLIF(auth_user.raw_user_meta_data ->> 'full_name', '') IS NOT NULL
-        THEN EXCLUDED.name
-        ELSE existing_user.name
-    END,
-    email = COALESCE(NULLIF(EXCLUDED.email, ''), existing_user.email),
-    phone = COALESCE(NULLIF(EXCLUDED.phone, ''), existing_user.phone);
+    name = COALESCE(
+        NULLIF(auth_user.raw_user_meta_data ->> 'name', ''),
+        NULLIF(auth_user.raw_user_meta_data ->> 'full_name', ''),
+        existing_user.name
+    ),
+    email = COALESCE(NULLIF(auth_user.email, ''), existing_user.email),
+    phone = COALESCE(
+        NULLIF(auth_user.phone, ''),
+        NULLIF(auth_user.raw_user_meta_data ->> 'phone', ''),
+        existing_user.phone
+    )
+FROM auth.users AS auth_user
+WHERE existing_user.id = auth_user.id;
 
 COMMIT;

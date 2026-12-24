@@ -1,5 +1,5 @@
 {
-  "SUPABASE_URL": "https://kxfuiaifbbnjfdivonsy.supabase.co",
-  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_UmyhIYViPm4iX6MwR3cmhw_AambB8Nv",
-  "KITE_AUTH_REDIRECT_URL": "http://sinergi.oasys.id/auth/callback"
+  "SUPABASE_URL": "https://YOUR_PROJECT_REF.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_YOUR_PUBLIC_KEY",
+  "KITE_AUTH_REDIRECT_URL": "http://localhost:8722/auth/callback"
 }
