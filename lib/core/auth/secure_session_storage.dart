@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SecureSessionStorage extends LocalStorage {
   const SecureSessionStorage(this.key);
   final String key;
-  static const _storage = FlutterSecureStorage(
+  static final _storage = FlutterSecureStorage(
     mOptions: MacOsOptions(usesDataProtectionKeychain: false),
   );
   @override

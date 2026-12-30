@@ -81,8 +81,9 @@ mixin _AuthActions<T extends ConsumerStatefulWidget> on ConsumerState<T> {
             child: ExcludeSemantics(
               child: Text(
                 error!,
-                style: KiteText.of(context).small
-                    .copyWith(color: KiteColors.of(context).destructive),
+                style: KiteText.of(
+                  context,
+                ).small.copyWith(color: KiteColors.of(context).destructive),
               ),
             ),
           ),

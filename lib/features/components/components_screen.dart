@@ -186,7 +186,8 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
       ),
       _Section(
         title: 'Overlays',
-        description: 'Dialogs, drawers and toasts — the three ways an admin answers back.',
+        description:
+            'Dialogs, drawers and toasts — the three ways an admin answers back.',
         child: Wrap(
           spacing: KiteSpace.md,
           runSpacing: KiteSpace.md,
@@ -214,7 +215,8 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                 final ok = await kiteConfirm(
                   context,
                   title: 'Delete this order?',
-                  message: 'Order #10042 will be removed permanently. This cannot be undone.',
+                  message:
+                      'Order #10042 will be removed permanently. This cannot be undone.',
                 );
                 if (ok && context.mounted) {
                   KiteToast.show(

@@ -70,8 +70,9 @@ class ResourceListScreen extends ConsumerWidget {
                                 ColKind.number => TrinaColumnType.number(),
                                 ColKind.money => TrinaColumnType.currency(
                                   symbol: r'$',
-                                  locale: Localizations.localeOf(context)
-                                      .toLanguageTag(),
+                                  locale: Localizations.localeOf(
+                                    context,
+                                  ).toLanguageTag(),
                                   decimalDigits: 2,
                                 ),
                                 _ => TrinaColumnType.text(),
@@ -204,8 +205,9 @@ class _FilterChip extends StatelessWidget {
       materialTapTargetSize: MaterialTapTargetSize.padded,
       backgroundColor: c.card,
       selectedColor: c.primary,
-      labelStyle: KiteText.of(context).small
-          .copyWith(color: selected ? c.primaryForeground : c.mutedForeground),
+      labelStyle: KiteText.of(context).small.copyWith(
+        color: selected ? c.primaryForeground : c.mutedForeground,
+      ),
     );
   }
 }

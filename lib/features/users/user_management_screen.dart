@@ -84,20 +84,23 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
 
   List<AdminUser> get _visibleUsers {
     final query = _searchController.text.trim().toLowerCase();
-    return _users.where((user) {
-      final matchesSearch = query.isEmpty ||
-          user.displayName.toLowerCase().contains(query) ||
-          user.email.toLowerCase().contains(query) ||
-          user.phone.toLowerCase().contains(query) ||
-          user.id.toLowerCase().contains(query);
-      final matchesFilter = switch (_filter) {
-        'Aktif' => !user.isSuspended && user.isVerified,
-        'Belum verifikasi' => !user.isSuspended && !user.isVerified,
-        'Ditangguhkan' => user.isSuspended,
-        _ => true,
-      };
-      return matchesSearch && matchesFilter;
-    }).toList(growable: false);
+    return _users
+        .where((user) {
+          final matchesSearch =
+              query.isEmpty ||
+              user.displayName.toLowerCase().contains(query) ||
+              user.email.toLowerCase().contains(query) ||
+              user.phone.toLowerCase().contains(query) ||
+              user.id.toLowerCase().contains(query);
+          final matchesFilter = switch (_filter) {
+            'Aktif' => !user.isSuspended && user.isVerified,
+            'Belum verifikasi' => !user.isSuspended && !user.isVerified,
+            'Ditangguhkan' => user.isSuspended,
+            _ => true,
+          };
+          return matchesSearch && matchesFilter;
+        })
+        .toList(growable: false);
   }
 
   int get _activeCount =>
@@ -113,7 +116,12 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         builder: (context, constraints) {
           final compact = constraints.maxWidth < 720;
           return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(compact ? 16 : 32, 28, compact ? 16 : 32, 36),
+            padding: EdgeInsets.fromLTRB(
+              compact ? 16 : 32,
+              28,
+              compact ? 16 : 32,
+              36,
+            ),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1480),
@@ -232,9 +240,8 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                         children: [
                           Text(
                             'Daftar pengguna',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -277,12 +284,19 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
               padding: EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline_rounded, size: 17, color: SinergiBrand.warning),
+                  Icon(
+                    Icons.info_outline_rounded,
+                    size: 17,
+                    color: SinergiBrand.warning,
+                  ),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Daftar dibatasi hingga 10.000 akun. Hubungi pengembang untuk menambahkan pagination server-side.',
-                      style: TextStyle(color: SinergiBrand.warning, fontSize: 12),
+                      style: TextStyle(
+                        color: SinergiBrand.warning,
+                        fontSize: 12,
+                      ),
                     ),
                   ),
                 ],
@@ -338,7 +352,11 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         padding: const EdgeInsets.all(32),
         child: Column(
           children: [
-            const Icon(Icons.cloud_off_outlined, size: 40, color: SinergiBrand.danger),
+            const Icon(
+              Icons.cloud_off_outlined,
+              size: 40,
+              color: SinergiBrand.danger,
+            ),
             const SizedBox(height: 12),
             Text(_error!, textAlign: TextAlign.center),
             const SizedBox(height: 16),
@@ -356,10 +374,16 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         padding: const EdgeInsets.all(44),
         child: Column(
           children: [
-            const Icon(Icons.person_search_outlined, size: 42, color: SinergiBrand.muted),
+            const Icon(
+              Icons.person_search_outlined,
+              size: 42,
+              color: SinergiBrand.muted,
+            ),
             const SizedBox(height: 12),
             Text(
-              _users.isEmpty ? 'Belum ada pengguna.' : 'Pengguna tidak ditemukan.',
+              _users.isEmpty
+                  ? 'Belum ada pengguna.'
+                  : 'Pengguna tidak ditemukan.',
               style: const TextStyle(color: SinergiBrand.muted),
             ),
           ],
@@ -413,7 +437,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                   ),
                 ),
                 DataCell(Text(_formatDate(user.createdAt))),
-                DataCell(Text(_formatDate(user.lastSignInAt, includeTime: true))),
+                DataCell(
+                  Text(_formatDate(user.lastSignInAt, includeTime: true)),
+                ),
                 DataCell(_StatusBadge(user: user)),
                 DataCell(
                   _UserActions(
@@ -459,11 +485,23 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
             children: [
               _DetailLine(label: 'Nama', value: user.displayName),
               _DetailLine(label: 'Email', value: user.email),
-              _DetailLine(label: 'Nomor telepon', value: user.phone.isEmpty ? '-' : user.phone),
+              _DetailLine(
+                label: 'Nomor telepon',
+                value: user.phone.isEmpty ? '-' : user.phone,
+              ),
               _DetailLine(label: 'User ID', value: user.id),
-              _DetailLine(label: 'Tanggal daftar', value: _formatDate(user.createdAt, includeTime: true)),
-              _DetailLine(label: 'Login terakhir', value: _formatDate(user.lastSignInAt, includeTime: true)),
-              _DetailLine(label: 'Email terverifikasi', value: user.isVerified ? 'Ya' : 'Belum'),
+              _DetailLine(
+                label: 'Tanggal daftar',
+                value: _formatDate(user.createdAt, includeTime: true),
+              ),
+              _DetailLine(
+                label: 'Login terakhir',
+                value: _formatDate(user.lastSignInAt, includeTime: true),
+              ),
+              _DetailLine(
+                label: 'Email terverifikasi',
+                value: user.isVerified ? 'Ya' : 'Belum',
+              ),
               _DetailLine(label: 'Status akun', value: user.statusLabel),
             ],
           ),
@@ -485,13 +523,19 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     );
     if (!mounted || name == null || name == user.name.trim()) return;
 
-    await _runUserAction(user, () => _service.updateName(userId: user.id, name: name), 'Nama pengguna diperbarui.');
+    await _runUserAction(
+      user,
+      () => _service.updateName(userId: user.id, name: name),
+      'Nama pengguna diperbarui.',
+    );
   }
 
   Future<void> _changeStatus(AdminUser user, bool suspend) async {
     final isSelf = user.id == Supabase.instance.client.auth.currentUser?.id;
     if (isSelf && suspend) {
-      _showMessage('Akun administrator yang sedang digunakan tidak dapat ditangguhkan.');
+      _showMessage(
+        'Akun administrator yang sedang digunakan tidak dapat ditangguhkan.',
+      );
       return;
     }
 
@@ -524,7 +568,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     await _runUserAction(
       user,
       () => _service.setSuspended(userId: user.id, suspended: suspend),
-      suspend ? 'Akun berhasil ditangguhkan.' : 'Akun berhasil diaktifkan kembali.',
+      suspend
+          ? 'Akun berhasil ditangguhkan.'
+          : 'Akun berhasil diaktifkan kembali.',
     );
   }
 
@@ -611,9 +657,9 @@ class _StatCard extends StatelessWidget {
               children: [
                 Text(
                   value.toString(),
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                 ),
                 Text(
                   label,
@@ -689,7 +735,10 @@ class _UserCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   user.email.isEmpty ? '-' : user.email,
-                  style: const TextStyle(color: SinergiBrand.muted, fontSize: 12),
+                  style: const TextStyle(
+                    color: SinergiBrand.muted,
+                    fontSize: 12,
+                  ),
                 ),
                 const SizedBox(height: 9),
                 _StatusBadge(user: user),
@@ -744,8 +793,8 @@ class _StatusBadge extends StatelessWidget {
     final color = user.isSuspended
         ? SinergiBrand.danger
         : user.isVerified
-            ? SinergiBrand.success
-            : SinergiBrand.warning;
+        ? SinergiBrand.success
+        : SinergiBrand.warning;
     final background = color.withValues(alpha: 0.1);
 
     return Container(
@@ -813,10 +862,16 @@ class _UserActions extends StatelessWidget {
           value: user.isSuspended ? 'activate' : 'suspend',
           child: ListTile(
             leading: Icon(
-              user.isSuspended ? Icons.check_circle_outline : Icons.block_outlined,
-              color: user.isSuspended ? SinergiBrand.success : SinergiBrand.danger,
+              user.isSuspended
+                  ? Icons.check_circle_outline
+                  : Icons.block_outlined,
+              color: user.isSuspended
+                  ? SinergiBrand.success
+                  : SinergiBrand.danger,
             ),
-            title: Text(user.isSuspended ? 'Aktifkan kembali' : 'Tangguhkan akun'),
+            title: Text(
+              user.isSuspended ? 'Aktifkan kembali' : 'Tangguhkan akun',
+            ),
             dense: true,
           ),
         ),

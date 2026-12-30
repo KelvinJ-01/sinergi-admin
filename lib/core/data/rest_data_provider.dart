@@ -31,9 +31,9 @@ class RestDataProvider implements DataProvider {
   final Map<String, String> Function()? headersProvider;
   final http.Client _client;
 
-  Uri _uri(String path, [Map<String, String>? query]) =>
-      Uri.parse('${baseUrl.replaceAll(RegExp(r'/$'), '')}/$path')
-          .replace(queryParameters: query?.isEmpty ?? true ? null : query);
+  Uri _uri(String path, [Map<String, String>? query]) => Uri.parse(
+    '${baseUrl.replaceAll(RegExp(r'/$'), '')}/$path',
+  ).replace(queryParameters: query?.isEmpty ?? true ? null : query);
 
   Map<String, String> get _jsonHeaders => {
     'Content-Type': 'application/json',

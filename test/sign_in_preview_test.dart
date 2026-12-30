@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/features/auth/auth_screens.dart';
+import 'package:sinergi_admin/core/auth/auth_repository.dart';
+import 'package:sinergi_admin/features/auth/auth_screens.dart';
 import 'package:kite_ui/kite_ui.dart';
 import 'package:url_launcher/link.dart';
 

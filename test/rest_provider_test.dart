@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kite/core/data/data_provider.dart';
-import 'package:kite/core/data/rest_data_provider.dart';
-import 'package:kite/core/data/supabase_data_provider.dart';
+import 'package:sinergi_admin/core/data/data_provider.dart';
+import 'package:sinergi_admin/core/data/rest_data_provider.dart';
+import 'package:sinergi_admin/core/data/supabase_data_provider.dart';
 
 void main() {
   for (final supabase in [false, true]) {

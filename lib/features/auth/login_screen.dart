@@ -82,7 +82,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 8),
                       const Text(
                         'Gunakan akun administrator Sinergi untuk melanjutkan.',
-                        style: TextStyle(color: SinergiBrand.muted, height: 1.5),
+                        style: TextStyle(
+                          color: SinergiBrand.muted,
+                          height: 1.5,
+                        ),
                       ),
                       const SizedBox(height: 28),
                       TextFormField(
@@ -95,7 +98,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) {
                           final email = value?.trim() ?? '';
-                          if (!email.contains('@')) return 'Masukkan email valid.';
+                          if (!email.contains('@')) {
+                            return 'Masukkan email valid.';
+                          }
                           return null;
                         },
                       ),

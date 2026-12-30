@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/core/data/authorized_data_provider.dart';
-import 'package:kite/core/data/data_provider.dart';
-import 'package:kite/core/data/data_source.dart';
-import 'package:kite/core/data/mock_data_provider.dart';
-import 'package:kite/core/data/rest_data_provider.dart';
+import 'package:sinergi_admin/core/auth/auth_repository.dart';
+import 'package:sinergi_admin/core/data/authorized_data_provider.dart';
+import 'package:sinergi_admin/core/data/data_provider.dart';
+import 'package:sinergi_admin/core/data/data_source.dart';
+import 'package:sinergi_admin/core/data/mock_data_provider.dart';
+import 'package:sinergi_admin/core/data/rest_data_provider.dart';
 
 void main() {
   ProviderContainer containerFor(String url) {
@@ -34,8 +34,9 @@ void main() {
   });
 
   test('a REST URL can include an API path prefix', () {
-    final provider = containerFor('https://api.example.com/v1')
-        .read(dataProvider);
+    final provider = containerFor(
+      'https://api.example.com/v1',
+    ).read(dataProvider);
     expect(
       (provider as AuthorizedDataProvider).delegate,
       isA<RestDataProvider>(),

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_config.dart';
+import 'package:sinergi_admin/core/auth/auth_config.dart';
 
 void main() {
   const valid = AuthConfig(

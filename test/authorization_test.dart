@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_models.dart';
-import 'package:kite/core/data/authorized_data_provider.dart';
-import 'package:kite/core/data/data_provider.dart';
-import 'package:kite/core/data/mock_data_provider.dart';
-import 'package:kite/core/router/auth_redirect.dart';
-import 'package:kite/core/router/routes.dart';
+import 'package:sinergi_admin/core/auth/auth_models.dart';
+import 'package:sinergi_admin/core/data/authorized_data_provider.dart';
+import 'package:sinergi_admin/core/data/data_provider.dart';
+import 'package:sinergi_admin/core/data/mock_data_provider.dart';
+import 'package:sinergi_admin/core/router/auth_redirect.dart';
+import 'package:sinergi_admin/core/router/routes.dart';
 
 void main() {
   SessionUser user(UserRole role) =>
@@ -94,21 +94,24 @@ void main() {
       );
     },
   );
-  test('unknown roles deny access and recovery takes precedence over private routes', () {
-    expect(UserRole.parse('superadmin'), UserRole.none);
-    expect(UserRole.parse(null), UserRole.none);
-    expect(
-      authRedirect(
-        signedIn: true,
-        role: UserRole.admin,
-        needsPasswordReset: true,
-        location: Uri.parse('/orders'),
-      ),
-      R.resetPassword,
-    );
-    expect(
-      authRedirect(signedIn: false, location: Uri.parse(R.resetPassword)),
-      R.signIn,
-    );
-  });
+  test(
+    'unknown roles deny access and recovery takes precedence over private routes',
+    () {
+      expect(UserRole.parse('superadmin'), UserRole.none);
+      expect(UserRole.parse(null), UserRole.none);
+      expect(
+        authRedirect(
+          signedIn: true,
+          role: UserRole.admin,
+          needsPasswordReset: true,
+          location: Uri.parse('/orders'),
+        ),
+        R.resetPassword,
+      );
+      expect(
+        authRedirect(signedIn: false, location: Uri.parse(R.resetPassword)),
+        R.signIn,
+      );
+    },
+  );
 }

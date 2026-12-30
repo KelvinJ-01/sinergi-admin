@@ -15,16 +15,17 @@ class SinergiBrand {
   static const danger = Color(0xFFB42318);
 
   static ThemeData get theme {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: primary,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: primary,
-      onPrimary: Colors.white,
-      secondary: amber,
-      surface: Colors.white,
-      error: danger,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: primary,
+          onPrimary: Colors.white,
+          secondary: amber,
+          surface: Colors.white,
+          error: danger,
+        );
 
     return ThemeData(
       useMaterial3: true,

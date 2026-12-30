@@ -144,9 +144,9 @@ class _TopBar extends StatelessWidget {
           if (desktop) ...[
             Text(
               'Admin Panel',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             const Spacer(),
           ] else

@@ -43,9 +43,9 @@ class SupabaseDataProvider implements DataProvider {
     'products': ['name', 'sku'],
   };
 
-  Uri _table(String resource, [Map<String, String>? query]) =>
-      Uri.parse('${url.replaceAll(RegExp(r'/$'), '')}/rest/v1/$resource')
-          .replace(queryParameters: query?.isEmpty ?? true ? null : query);
+  Uri _table(String resource, [Map<String, String>? query]) => Uri.parse(
+    '${url.replaceAll(RegExp(r'/$'), '')}/rest/v1/$resource',
+  ).replace(queryParameters: query?.isEmpty ?? true ? null : query);
 
   Map<String, String> _headers({String? prefer}) => {
     'apikey': anonKey,

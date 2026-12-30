@@ -215,9 +215,9 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> requestPasswordReset(String email) => _run(
     () => client.auth.resetPasswordForEmail(
       email,
-      redirectTo: Uri.parse(redirectUrl)
-          .replace(queryParameters: {'flow': 'recovery'})
-          .toString(),
+      redirectTo: Uri.parse(
+        redirectUrl,
+      ).replace(queryParameters: {'flow': 'recovery'}).toString(),
     ),
   );
   @override

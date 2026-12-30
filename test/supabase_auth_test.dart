@@ -4,8 +4,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:kite/core/auth/auth_models.dart';
-import 'package:kite/core/auth/supabase_auth_repository.dart';
+import 'package:sinergi_admin/core/auth/auth_models.dart';
+import 'package:sinergi_admin/core/auth/supabase_auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
@@ -141,21 +141,24 @@ void main() {
     await client.dispose();
   });
 
-  test('password sign-in trusts the database role and forwards credentials to Auth', () async {
-    await repo.signIn(email: 'ada@example.com', password: 'correct-password');
-    expect(repo.currentUser?.name, 'Ada');
-    expect(repo.currentUser?.role, UserRole.viewer);
-    final signIn = requests.firstWhere((r) => r.url.path.endsWith('/token'));
-    expect(jsonDecode(signIn.body)['password'], 'correct-password');
-    expect(
-      requests
-          .firstWhere((r) => r.url.path.endsWith('/kite_user_roles'))
-          .url
-          .queryParameters['user_id'],
-      'eq.$userId',
-    );
-    expect(repo.accessToken, isNotNull);
-  });
+  test(
+    'password sign-in trusts the database role and forwards credentials to Auth',
+    () async {
+      await repo.signIn(email: 'ada@example.com', password: 'correct-password');
+      expect(repo.currentUser?.name, 'Ada');
+      expect(repo.currentUser?.role, UserRole.viewer);
+      final signIn = requests.firstWhere((r) => r.url.path.endsWith('/token'));
+      expect(jsonDecode(signIn.body)['password'], 'correct-password');
+      expect(
+        requests
+            .firstWhere((r) => r.url.path.endsWith('/kite_user_roles'))
+            .url
+            .queryParameters['user_id'],
+        'eq.$userId',
+      );
+      expect(repo.accessToken, isNotNull);
+    },
+  );
   test('missing or unrecognized server roles fail closed', () async {
     role = null;
     await repo.signIn(email: 'ada@example.com', password: 'password');

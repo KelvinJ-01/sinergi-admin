@@ -34,7 +34,10 @@ class AdminUserService {
     );
   }
 
-  Future<void> updateName({required String userId, required String name}) async {
+  Future<void> updateName({
+    required String userId,
+    required String name,
+  }) async {
     await _invoke({
       'action': 'update_name',
       'user_id': userId,

@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kite/core/auth/auth_repository.dart';
-import 'package:kite/core/theme/app_theme.dart';
-import 'package:kite/features/auth/auth_screens.dart';
-import 'package:kite/features/system/settings_screen.dart';
-import 'package:kite/l10n/app_localizations.dart';
+import 'package:sinergi_admin/core/auth/auth_repository.dart';
+import 'package:sinergi_admin/core/theme/app_theme.dart';
+import 'package:sinergi_admin/features/auth/auth_screens.dart';
+import 'package:sinergi_admin/features/system/settings_screen.dart';
+import 'package:sinergi_admin/l10n/app_localizations.dart';
 import 'package:kite_ui/kite_ui.dart';
 import 'package:kite_ui/shadcn.dart';
 
@@ -39,8 +39,9 @@ Future<void> pumpScreen(
         localizationsDelegates: L.localizationsDelegates,
         theme: ThemeState(accent: accent).data(brightness),
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(scale)),
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(scale)),
           child: child!,
         ),
         home: Scaffold(body: screen),

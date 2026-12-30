@@ -59,13 +59,15 @@ class _AdminRoleGateState extends State<_AdminRoleGate> {
         }
         if (snapshot.hasError) {
           return _AccessDenied(
-            message: 'Gagal memverifikasi role administrator. Periksa koneksi dan kebijakan RLS.',
+            message:
+                'Gagal memverifikasi role administrator. Periksa koneksi dan kebijakan RLS.',
             onRetry: () => setState(() => _roleFuture = _loadRole()),
           );
         }
         if (snapshot.data != 'admin') {
           return _AccessDenied(
-            message: 'Akun ini belum memiliki role admin untuk mengelola pengguna Sinergi.',
+            message:
+                'Akun ini belum memiliki role admin untuk mengelola pengguna Sinergi.',
           );
         }
         return const UserManagementScreen();
@@ -78,9 +80,8 @@ class _GateLoading extends StatelessWidget {
   const _GateLoading();
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
-    body: Center(child: CircularProgressIndicator()),
-  );
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
 }
 
 class _AccessDenied extends StatelessWidget {
